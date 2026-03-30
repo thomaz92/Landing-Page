@@ -1,0 +1,369 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  CheckCircle2, 
+  BookOpen, 
+  TrendingUp, 
+  Target, 
+  ChevronDown, 
+  ShieldCheck, 
+  Play,
+  FileSpreadsheet,
+  Award,
+  Users,
+  ArrowRight,
+  Lock,
+  Star,
+  Zap,
+  ShieldAlert,
+  GraduationCap
+} from 'lucide-react';
+
+const App = () => {
+  const [activeFaq, setActiveFaq] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const curriculum = [
+    { 
+      step: "01", 
+      title: "O Despertar Financeiro", 
+      desc: "Diagnóstico completo da sua situação atual e a implementação da Planilha SRC para estancar fugas de capital.",
+      icon: <FileSpreadsheet size={24} />
+    },
+    { 
+      step: "02", 
+      title: "Blindagem de Fluxo", 
+      desc: "Criação de um sistema de orçamento que trabalha para você, e não o contrário. Planejamento de curto e médio prazo.",
+      icon: <Lock size={24} />
+    },
+    { 
+      step: "03", 
+      title: "A Economia Real", 
+      desc: "Entenda o mundo através da 'História da Ilha'. Conceitos de inflação, juros e moedas sem termos técnicos chatos.",
+      icon: <BookOpen size={24} />
+    },
+    { 
+      step: "04", 
+      title: "Renda Fixa Estratégica", 
+      desc: "Como selecionar os melhores ativos para a sua reserva de oportunidade e emergência com segurança máxima.",
+      icon: <ShieldCheck size={24} />
+    },
+    { 
+      step: "05", 
+      title: "O Salto: Renda Variável", 
+      desc: "Introdução segura ao mercado de ações e fundos imobiliários. Como avaliar ativos de forma independente.",
+      icon: <TrendingUp size={24} />
+    },
+    { 
+      step: "06", 
+      title: "A Carteira Mestra", 
+      desc: "Consolidação de todo o conhecimento numa estratégia de investimento personalizada para o seu perfil.",
+      icon: <Target size={24} />
+    }
+  ];
+
+  const faqs = [
+    { 
+      q: "Para quem é este curso?", 
+      a: "Para profissionais e empresários que já geram rendimento mas sentem que o dinheiro 'escorre pelas mãos' e querem começar a investir de forma profissional." 
+    },
+    { 
+      q: "O curso é vitalício?", 
+      a: "Sim. Você terá acesso ilimitado a todas as 58 aulas e atualizações futuras para rever quando quiser." 
+    },
+    { 
+      q: "Preciso de muito dinheiro para começar?", 
+      a: "Não. O método ensina você a organizar-se para que o investimento se torne uma consequência natural do seu novo orçamento." 
+    },
+    { 
+      q: "Como funciona a garantia?", 
+      a: "Você tem 7 dias para explorar todo o curso. Se sentir que não é para você, basta um clique para receber o reembolso total." 
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#0a0c10] text-slate-300 font-sans antialiased">
+      
+      {/* Navegação */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-[#0a0c10]/90 backdrop-blur-xl border-b border-emerald-500/10 py-4' : 'bg-transparent py-8'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-[#0a0c10]">
+              <Target size={22} />
+            </div>
+            <span className="text-white font-bold tracking-[0.2em] text-sm uppercase">Geriston Vieira</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <a href="#metodo" className="hover:text-emerald-400 transition-colors">O Método</a>
+            <a href="#autor" className="hover:text-emerald-400 transition-colors">O Autor</a>
+            <a href="#faq" className="hover:text-emerald-400 transition-colors">Dúvidas</a>
+          </div>
+          <button className="bg-emerald-500 hover:bg-emerald-400 text-[#0a0c10] px-8 py-3 rounded-full font-black text-xs uppercase tracking-tighter transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+            Inscrever-me
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-40 pb-20 lg:pt-64 lg:pb-40 px-6 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <div className="inline-flex items-center gap-2 mb-8 bg-white/5 border border-white/10 px-4 py-2 rounded-full backdrop-blur-md">
+              <Zap size={14} className="text-emerald-400" fill="currentColor" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400">Método Validado: Do Orçamento ao Investimento</span>
+            </div>
+            
+            <h1 className="text-5xl lg:text-[100px] font-black text-white leading-[0.9] tracking-tighter mb-10">
+              Transforme a sua <br />
+              <span className="text-emerald-500">riqueza invisível</span> <br />
+              em patrimônio real.
+            </h1>
+            
+            <p className="text-xl lg:text-2xl text-slate-400 max-w-3xl mb-12 leading-relaxed">
+              O guia definitivo para empresários e profissionais saírem da confusão financeira e construírem uma carteira de investimentos sólida.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-6 items-center">
+              <button className="bg-white text-[#0a0c10] px-12 py-6 rounded-2xl font-black text-xl hover:bg-emerald-500 transition-all shadow-2xl flex items-center gap-4 group">
+                COMEÇAR JORNADA <ArrowRight className="group-hover:translate-x-2 transition-transform" />
+              </button>
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+                <ShieldCheck size={16} className="text-emerald-500" /> 100% Seguro via Hotmart
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Problema/Solução */}
+      <section id="metodo" className="py-24 bg-white/5 border-y border-white/5 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-20 items-center text-left">
+            <div className="space-y-8">
+              <h2 className="text-4xl lg:text-5xl font-black text-white leading-tight">
+                Por que a maioria <br />
+                <span className="text-slate-500">não sai do lugar?</span>
+              </h2>
+              <p className="text-lg text-slate-400">
+                Muitos tentam investir antes de organizar a casa. É como tentar construir o telhado sem ter as fundações. No curso, resolvemos primeiro o seu fluxo para depois multiplicar o seu capital.
+              </p>
+              <div className="space-y-4">
+                {[
+                  { title: "Desordem Financeira", desc: "Não saber para onde o dinheiro vai no final do mês.", icon: <ShieldAlert className="text-red-500" /> },
+                  { title: "Medo do Mercado", desc: "Achar que a bolsa é um cassino por falta de base técnica.", icon: <TrendingUp className="text-red-500" /> },
+                  { title: "Falta de Método", desc: "Seguir dicas de Internet sem uma estratégia clara.", icon: <Target className="text-red-500" /> }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div className="shrink-0 mt-1">{item.icon}</div>
+                    <div>
+                      <p className="font-bold text-white">{item.title}</p>
+                      <p className="text-sm text-slate-500">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div className="relative">
+              <div className="aspect-square bg-gradient-to-br from-emerald-500/20 to-transparent rounded-[60px] border border-emerald-500/20 p-8 relative overflow-hidden group">
+                <div className="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition-opacity">
+                  <Play size={120} className="text-emerald-500" />
+                </div>
+                <div className="relative z-10 h-full flex flex-col justify-between italic text-emerald-400 font-medium">
+                  <p className="text-2xl leading-relaxed text-left">"O Geriston não ensina apenas a investir. Ele ensina a ter controle sobre o seu destino financeiro através de ferramentas que funcionam na vida real."</p>
+                  <div className="flex items-center gap-4 not-italic">
+                    <div className="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-slate-900 font-bold">G</div>
+                    <div className="text-left">
+                      <p className="text-white font-bold">Depoimento Aluno</p>
+                      <p className="text-xs uppercase tracking-widest text-emerald-500/70">Empresário</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Currículo - Timeline Editorial */}
+      <section className="py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center mb-24">
+          <h2 className="text-4xl lg:text-6xl font-black text-white mb-8 italic">O Caminho do Mestre</h2>
+          <p className="text-slate-400 text-lg">Um passo a passo estruturado em 58 aulas rápidas e práticas.</p>
+        </div>
+
+        <div className="max-w-5xl mx-auto relative">
+          <div className="absolute left-[30px] lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500/0 via-emerald-500/20 to-emerald-500/0 hidden lg:block"></div>
+          
+          <div className="space-y-24">
+            {curriculum.map((item, i) => (
+              <div key={i} className={`relative flex flex-col lg:flex-row items-center gap-12 ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+                <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)] z-10"></div>
+                
+                <div className="w-full lg:w-1/2 space-y-4 text-center lg:text-left">
+                  <div className={`flex items-center gap-4 mb-2 ${i % 2 !== 0 ? 'lg:justify-end' : 'lg:justify-start'} justify-center`}>
+                    <span className="text-emerald-500 font-black text-5xl opacity-20">{item.step}</span>
+                    <h3 className="text-2xl font-bold text-white text-left">{item.title}</h3>
+                  </div>
+                  <p className={`text-slate-400 leading-relaxed text-left ${i % 2 !== 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                    {item.desc}
+                  </p>
+                </div>
+                <div className="w-full lg:w-1/2 flex justify-center">
+                  <div className="w-20 h-20 bg-white/5 border border-white/10 rounded-[28px] flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* O Autor */}
+      <section id="autor" className="py-32 px-6 bg-[#0d1016]">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 items-center text-left">
+          <div className="lg:col-span-5 relative">
+            <div className="aspect-[3/4] bg-slate-800 rounded-[40px] overflow-hidden border border-white/10 relative">
+               <div className="absolute inset-0 bg-gradient-to-t from-[#0d1016] via-transparent to-transparent"></div>
+               <div className="w-full h-full flex items-center justify-center text-slate-600 font-bold italic p-8 text-center uppercase tracking-widest">
+                  [Imagem do Geriston com o Livro]
+               </div>
+            </div>
+            <div className="absolute -bottom-8 -right-8 bg-emerald-500 p-8 rounded-3xl text-[#0a0c10] shadow-2xl max-w-[240px]">
+              <p className="text-4xl font-black mb-2">50+</p>
+              <p className="text-xs font-bold uppercase tracking-widest leading-tight">Unidades do livro físico vendidas na Amazon</p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-8">
+            <h2 className="text-4xl lg:text-6xl font-black text-white italic leading-tight">
+              A autoridade por <br />
+              trás do método.
+            </h2>
+            <div className="space-y-6 text-lg text-slate-400">
+              <p>Geriston Vieira é consultor financeiro e autor. Registrou o seu livro <span className="text-white font-bold">"Do Orçamento ao Investimento"</span> na Biblioteca Nacional com um objetivo: simplificar o que as instituições tornaram complexo.</p>
+              <p>Após validar este método em mentorias de alto valor e gerar mais de <span className="text-emerald-400 font-bold">R$ 15.000 em vendas</span> iniciais, decidiu condensar tudo nesta formação de entrada para democratizar o acesso à inteligência financeira real.</p>
+            </div>
+            <div className="flex flex-wrap gap-4 pt-4">
+              <div className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full">
+                <Star size={16} className="text-emerald-500" fill="currentColor" />
+                <span className="text-xs font-bold uppercase tracking-widest text-white">Autor Amazon</span>
+              </div>
+              <div className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full">
+                <GraduationCap size={16} className="text-emerald-500" />
+                <span className="text-xs font-bold uppercase tracking-widest text-white">Consultor Estratégico</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Oferta e Preço */}
+      <section className="py-32 px-6">
+        <div className="max-w-4xl mx-auto bg-gradient-to-b from-white/[0.03] to-transparent border border-white/10 rounded-[60px] p-12 lg:p-24 text-center relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+          
+          <h2 className="text-3xl lg:text-5xl font-black text-white mb-16 uppercase italic">O seu convite para <br /> a liberdade.</h2>
+          
+          <div className="mb-16">
+            <p className="text-slate-500 text-lg mb-2 line-through italic opacity-50">Investimento Original: R$ 997</p>
+            <div className="flex items-center justify-center gap-4">
+              <span className="text-2xl font-medium text-emerald-500">R$</span>
+              <span className="text-9xl font-black text-white tracking-tighter">397</span>
+            </div>
+            <p className="text-emerald-500 font-bold uppercase tracking-[0.3em] mt-4 text-sm tracking-widest">Pagamento Único • Acesso Vitalício</p>
+          </div>
+
+          <div className="space-y-8">
+            <button className="w-full bg-white hover:bg-emerald-500 text-[#0a0c10] text-2xl font-black py-8 rounded-[30px] transition-all shadow-2xl hover:shadow-emerald-500/20 group">
+              GARANTIR MINHA VAGA <ArrowRight className="inline-block ml-2 group-hover:translate-x-2 transition-transform" />
+            </button>
+            
+            <div className="grid md:grid-cols-3 gap-6 text-[10px] font-black uppercase tracking-widest text-slate-500">
+              <div className="flex items-center justify-center gap-2"><CheckCircle2 size={14} className="text-emerald-500" /> 58 Aulas HD</div>
+              <div className="flex items-center justify-center gap-2"><CheckCircle2 size={14} className="text-emerald-500" /> Planilhas SRC</div>
+              <div className="flex items-center justify-center gap-2"><CheckCircle2 size={14} className="text-emerald-500" /> Bônus E-book</div>
+            </div>
+          </div>
+          
+          <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-center gap-8 text-left">
+            <div className="flex items-center gap-3">
+              <Users size={20} className="text-emerald-500" />
+              <span className="text-sm font-bold text-white tracking-widest uppercase">Suporte Dedicado</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <ShieldCheck size={20} className="text-emerald-500" />
+              <span className="text-sm font-bold text-white tracking-widest uppercase">7 Dias Garantidos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-24 px-6 max-w-3xl mx-auto">
+        <h2 className="text-4xl font-black text-white text-center mb-16 italic tracking-tighter underline decoration-emerald-500 underline-offset-8 uppercase">Perguntas Frequentes</h2>
+        <div className="space-y-4 text-left">
+          {faqs.map((f, i) => (
+            <div key={i} className="border-b border-white/5">
+              <button 
+                onClick={() => setActiveFaq(activeFaq === i ? null : i)}
+                className="w-full py-8 text-left font-bold flex justify-between items-center text-xl text-white group"
+              >
+                {f.q}
+                <div className={`transition-transform duration-500 ${activeFaq === i ? 'rotate-180 text-emerald-500' : 'text-slate-600 group-hover:text-white'}`}>
+                  <ChevronDown size={24} />
+                </div>
+              </button>
+              {activeFaq === i && (
+                <div className="pb-8 text-slate-400 leading-relaxed text-lg animate-in fade-in duration-700">
+                  {f.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 px-6 border-t border-white/5 bg-[#080a0e]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-left">
+          <div>
+            <div className="text-white font-black text-2xl tracking-[0.3em] uppercase mb-4 italic">Geriston Vieira</div>
+            <p className="text-slate-600 text-sm max-w-sm">
+              Construindo pontes entre o orçamento apertado e a liberdade financeira através da educação honesta.
+            </p>
+          </div>
+          <div className="flex gap-12">
+             <div className="text-center md:text-right">
+                <p className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Plataforma</p>
+                <p className="text-slate-500 text-sm">Hotmart Segura</p>
+             </div>
+             <div className="text-center md:text-right">
+                <p className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Contato</p>
+                <p className="text-slate-500 text-sm">suporte@geriston.com</p>
+             </div>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 opacity-30">
+          <span className="text-[10px] font-bold uppercase tracking-[0.4em]">© 2024 Todos os Direitos Reservados</span>
+          <span className="text-[10px] max-w-md text-center md:text-right">
+            RESULTADOS PODEM VARIAR. ESTE CONTEÚDO NÃO CONSTITUI RECOMENDAÇÃO DIRETA DE INVESTIMENTO.
+          </span>
+        </div>
+      </footer>
+
+    </div>
+  );
+};
+
+export default App;
